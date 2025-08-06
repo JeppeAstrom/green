@@ -14,15 +14,13 @@
     ></ng-container>
   </ng-container>
   <div>
-    <h3 *ngIf="title">{{ title }}</h3>
-    <p *ngIf="body">
-      {{ body }}&nbsp;<a
-        *ngIf="linkText"
-        [href]="linkHref"
-        (click)="onLink($event)"
-        >{{ linkText }}</a
-      >
-    </p>
+    <strong *ngIf="title">{{ title }}&nbsp;</strong>
+    <span *ngIf="body">{{ body }}&nbsp;</span>
+    <nav class="inline-content">
+      <a *ngIf="linkText" [href]="linkHref" (click)="onLink($event)">
+        {{ linkText }}
+      </a>
+    </nav>
   </div>
   <button
     *ngIf="closable && !actionText"
